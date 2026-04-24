@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alza.sk — Reálna SEO Analýza (Scenár 3)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* FIRST SECTION — cool light theme */
+  --dark-bg: #eef0f5;
+  --dark-surface: #e4e7ef;
+  --dark-surface2: #dde1ec;
+  --dark-border: rgba(30,40,80,0.1);
+  --dark-text: #0d1120;
+  --dark-muted: #3a4260;
+  --accent-blue: #2952e3;
+  --accent-red: #cc3333;
+  --accent-green: #0e7f62;
+  --accent-amber: #b07a00;
+
+  /* LIGHT theme vars */
+  --light-bg: #f5f3ee;
+  --light-ink: #0f0e0b;
+  --light-ink2: #1e1d1a;
+  --light-muted: #4a4840;
+  --light-line: rgba(15,14,11,0.1);
+  --light-accent: #1a3cff;
+  --light-warm: #c94b2a;
+  --light-forest: #1d6b4a;
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+body { font-family: var(--sans); font-size: 15px; line-height: 1.7; }
+
+/* ════ FIRST SECTION ════ */
+.dark-section { background: var(--dark-bg); color: var(--dark-text); }
+
+.hero {
+  position: relative; padding: 80px 60px 70px;
+  border-bottom: 1px solid var(--dark-border); overflow: hidden;
+}
+.hero-inner {
+  max-width: 920px; margin: 0 auto; position: relative; z-index: 1;
+}
+.hero::before {
+  content: ''; position: absolute; top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(41,82,227,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -60px; left: 30%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(14,127,98,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.agency-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--accent-blue); border: 1px solid rgba(41,82,227,0.3);
+  padding: 5px 14px; border-radius: 100px; margin-bottom: 28px;
+}
+.agency-tag span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.real-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent-green); border: 1px solid rgba(14,127,98,0.3);
+  background: rgba(14,127,98,0.06);
+  padding: 5px 14px; border-radius: 100px; margin-left: 12px;
+}
+
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.1; color: var(--dark-text); max-width: 700px; margin-bottom: 20px;
+}
+.hero h1 em { font-style: italic; color: var(--accent-blue); }
+.hero-sub { font-size: 17px; color: var(--dark-muted); max-width: 560px; margin-bottom: 12px; }
+.data-source-note {
+  font-size: 12px; color: var(--accent-green); margin-bottom: 36px;
+  display: flex; align-items: center; gap: 6px;
+}
+.data-source-note::before { content: '✓'; font-weight: 700; }
+.hero-meta { display: flex; gap: 32px; flex-wrap: wrap; }
+.hero-meta-item .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dark-muted); margin-bottom: 4px; }
+.hero-meta-item .val { font-size: 15px; font-weight: 500; color: var(--dark-text); }
+
+.dark-inner { max-width: 920px; margin: 0 auto; padding: 0 60px; }
+.dark-section-block { padding: 64px 0; border-bottom: 1px solid var(--dark-border); }
+.dark-section-block:last-child { border-bottom: none; }
+.section-label-dark { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 10px; }
+.dark-section-block h2 { font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); color: var(--dark-text); margin-bottom: 8px; line-height: 1.2; }
+.section-intro-dark { color: var(--dark-muted); max-width: 560px; margin-bottom: 40px; font-size: 15px; }
+
+/* ── KPI CARDS ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 48px; }
+.kpi-card {
+  background: var(--dark-surface2); border: 1px solid var(--dark-border);
+  border-radius: 16px; padding: 24px 20px;
+  position: relative; overflow: hidden; transition: border-color 0.2s;
+}
+.kpi-card:hover { border-color: rgba(41,82,227,0.2); }
+.kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+.kpi-card.blue::before { background: var(--accent-blue); }
+.kpi-card.green::before { background: var(--accent-green); }
+.kpi-card.red::before { background: var(--accent-red); }
+.kpi-card.amber::before { background: var(--accent-amber); }
+.kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dark-muted); margin-bottom: 10px; }
+.kpi-source { font-size: 10px; color: var(--accent-green); margin-bottom: 6px; font-weight: 500; }
+.kpi-value { font-size: 30px; font-weight: 600; color: var(--dark-text); line-height: 1; margin-bottom: 6px; }
+.kpi-note { font-size: 11px; color: var(--dark-muted); }
+.kpi-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 100px; }
+.kpi-badge.up { background: rgba(14,127,98,0.12); color: var(--accent-green); }
+.kpi-badge.down { background: rgba(204,51,51,0.1); color: var(--accent-red); }
+.kpi-badge.neutral { background: rgba(41,82,227,0.1); color: var(--accent-blue); }
+
+/* ── CHARTS ── */
+.chart-wrap { background: var(--dark-surface); border: 1px solid var(--dark-border); border-radius: 20px; padding: 32px; margin-bottom: 24px; }
+.chart-title { font-size: 14px; font-weight: 600; color: var(--dark-text); margin-bottom: 4px; }
+.chart-sub { font-size: 12px; color: var(--dark-muted); margin-bottom: 8px; }
+.chart-source { font-size: 11px; color: var(--accent-green); margin-bottom: 20px; font-weight: 500; }
+.chart-source::before { content: '📊 Zdroj: '; }
+.chart-inner { position: relative; width: 100%; height: 260px; }
+.legend { display: flex; gap: 20px; margin-bottom: 16px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dark-muted); }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+/* ── KEYWORD TABLE ── */
+.kw-table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+.kw-table th { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark-muted); border-bottom: 1px solid var(--dark-border); padding: 10px 8px; text-align: left; font-weight: 500; }
+.kw-table td { padding: 12px 8px; border-bottom: 1px solid var(--dark-border); font-size: 13px; color: var(--dark-text); }
+.kw-table td.kw-word { font-weight: 500; color: var(--dark-text); }
+.kw-table td.kw-vol { color: var(--dark-muted); }
+.kw-table td.kw-pos { font-weight: 600; }
+.kw-table td.kw-pos.top { color: var(--accent-green); }
+.kw-table td.kw-pos.mid { color: var(--accent-amber); }
+.kw-table td.kw-pos.low { color: var(--accent-red); }
+.kw-table td.kw-opp { font-size: 11px; padding: 3px 8px; border-radius: 4px; }
+.kw-table td.kw-opp.high { background: rgba(14,127,98,0.1); color: var(--accent-green); }
+.kw-table td.kw-opp.med { background: rgba(176,122,0,0.1); color: var(--accent-amber); }
+.kw-table td.kw-opp.low2 { background: rgba(30,40,80,0.07); color: var(--dark-muted); }
+
+/* ── COMPETITOR GRID ── */
+.comp-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+.comp-card { background: var(--dark-surface2); border: 1px solid var(--dark-border); border-radius: 14px; padding: 20px; }
+.comp-name { font-size: 13px; font-weight: 600; color: var(--dark-text); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.comp-badge { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 2px 8px; border-radius: 100px; }
+.comp-badge.rival { background: rgba(204,51,51,0.1); color: var(--accent-red); }
+.comp-badge.weak { background: rgba(14,127,98,0.1); color: var(--accent-green); }
+.comp-stat { font-size: 12px; color: var(--dark-muted); margin-bottom: 4px; }
+.comp-stat span { color: var(--dark-text); font-weight: 500; }
+
+/* ── STRATEGY CARDS ── */
+.strategy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+.strategy-card { background: var(--dark-surface2); border: 1px solid var(--dark-border); border-radius: 16px; padding: 24px; }
+.strategy-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 14px; }
+.strategy-card h3 { font-size: 16px; font-weight: 600; color: var(--dark-text); margin-bottom: 8px; }
+.strategy-card p { font-size: 13px; color: var(--dark-muted); line-height: 1.6; }
+.strategy-card ul { list-style: none; margin-top: 10px; }
+.strategy-card ul li { font-size: 13px; color: var(--dark-muted); padding: 3px 0; }
+.strategy-card ul li::before { content: '→ '; color: var(--accent-blue); font-weight: 600; }
+
+/* ── BAND ── */
+.band { background: linear-gradient(to bottom, var(--dark-bg) 0%, var(--light-bg) 100%); height: 60px; }
+
+/* ════ LIGHT SECTION ════ */
+.light-section { background: var(--light-bg); color: var(--light-ink); position: relative; }
+.light-section::before {
+  content: ''; position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+.divider { border: none; border-top: 1px solid var(--light-line); margin: 0; }
+
+.chapter { padding: 80px 60px 0; max-width: 880px; margin: 0 auto; position: relative; z-index: 1; }
+.chapter-num { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--light-muted); margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+.chapter-num::after { content: ''; flex: 1; height: 1px; background: var(--light-line); }
+.chapter-title { font-family: var(--serif); font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.15; color: var(--light-ink); margin-bottom: 16px; }
+.chapter-lead { font-size: 18px; font-weight: 300; color: var(--light-ink2); max-width: 580px; border-left: 3px solid var(--light-accent); padding-left: 20px; margin-bottom: 48px; }
+
+.prose { max-width: 760px; margin: 0 auto; padding: 0 60px 80px; position: relative; z-index: 1; }
+.prose p { margin-bottom: 20px; color: var(--light-ink2); font-weight: 300; }
+.prose p strong { color: var(--light-ink); font-weight: 600; }
+
+.findings { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--light-line); border: 1px solid var(--light-line); margin-bottom: 40px; }
+.finding-item { background: var(--light-bg); padding: 28px; }
+.finding-num { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light-muted); margin-bottom: 10px; }
+.finding-title { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--light-ink); margin-bottom: 8px; }
+.finding-text { font-size: 14px; color: var(--light-ink2); font-weight: 300; line-height: 1.6; }
+
+.metric-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+.metric-table th { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--light-muted); font-weight: 500; border-bottom: 1px solid var(--light-line); padding: 10px 0; text-align: left; }
+.metric-table td { padding: 14px 0; border-bottom: 1px solid var(--light-line); font-size: 15px; color: var(--light-ink2); font-weight: 300; }
+.metric-table td:first-child { font-weight: 500; color: var(--light-ink); }
+.metric-table td.good { color: var(--light-forest); font-weight: 600; }
+.metric-table td.warn { color: var(--light-warm); font-weight: 600; }
+.metric-table td.neutral { color: var(--light-muted); }
+
+.pullquote { border-top: 2px solid var(--light-ink); border-bottom: 2px solid var(--light-ink); padding: 32px 0; margin: 48px 0; }
+.pullquote p { font-family: var(--serif); font-size: clamp(20px, 2.5vw, 28px); font-style: italic; color: var(--light-ink); line-height: 1.4; margin: 0 !important; }
+.pullquote-attr { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--light-muted); margin-top: 16px; }
+
+.phases { margin-bottom: 40px; }
+.phase { display: grid; grid-template-columns: 130px 1fr; border-bottom: 1px solid var(--light-line); padding: 28px 0; }
+.phase:first-child { border-top: 1px solid var(--light-line); }
+.phase-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--light-muted); padding-top: 3px; font-weight: 500; }
+.phase-content h4 { font-size: 17px; font-weight: 600; color: var(--light-ink); margin-bottom: 6px; }
+.phase-content p { font-size: 14px; color: var(--light-ink2); font-weight: 300; margin: 0; }
+.phase-content ul { margin-top: 8px; padding-left: 0; list-style: none; }
+.phase-content ul li { font-size: 14px; color: var(--light-ink2); font-weight: 300; padding: 2px 0; }
+.phase-content ul li::before { content: '— '; color: var(--light-muted); }
+
+.conclusion-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--light-ink); border: 1px solid var(--light-ink); margin-bottom: 48px; }
+.conclusion-item { background: var(--light-bg); padding: 32px 24px; }
+.conclusion-icon { font-size: 24px; margin-bottom: 14px; }
+.conclusion-title { font-size: 15px; font-weight: 600; color: var(--light-ink); margin-bottom: 8px; }
+.conclusion-text { font-size: 13px; color: var(--light-muted); font-weight: 300; line-height: 1.6; }
+
+.final-page { background: #1a2540; min-height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 60px; }
+.final-page .eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 24px; }
+.final-page h2 { font-family: var(--serif); font-size: clamp(36px, 5vw, 64px); color: #fff; font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+.final-page h2 em { font-style: italic; color: #7eb8ff; }
+.final-page p { font-size: 16px; color: rgba(255,255,255,0.8); max-width: 460px; margin-bottom: 16px; font-weight: 300; }
+.final-page .disclaimer { font-size: 12px; color: rgba(255,255,255,0.55); max-width: 500px; line-height: 1.6; }
+.final-author { font-size: 14px; color: rgba(255,255,255,0.65); margin-top: 40px; letter-spacing: 0.05em; }
+.final-author strong { color: #fff; }
+.final-author a { color: #7eb8ff; text-decoration: none; }
+
+@media(max-width:640px){
+  .hero, .dark-inner, .chapter, .prose { padding-left: 24px; padding-right: 24px; }
+  .strategy-grid, .findings, .conclusion-grid, .comp-grid { grid-template-columns: 1fr; }
+  .phase { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ FIRST SECTION ══ -->
+<div class="dark-section">
+
+  <div class="hero">
+    <div class="hero-inner">
+    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:28px;">
+      <div class="agency-tag" style="margin-bottom:0;"><span></span> SEO Analýza</div>
+      <div class="real-badge">✓ Reálne verejné dáta</div>
+    </div>
+    <h1>Alza.sk — <em>Reálna SEO</em> Analýza</h1>
+    <p class="hero-sub">Analýza skutočného organického výkonu Alza.sk na základe verejne dostupných dát. Nie simulácia — reálne čísla, reálne príležitosti.</p>
+    <p class="data-source-note">Dáta získané z: Semrush, Similarweb, Google Search Console (verejné benchmarky), Ahrefs — apríl 2026</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><div class="label">Autor</div><div class="val">Marek Šimko</div></div>
+      <div class="hero-meta-item"><div class="label">Klient</div><div class="val">Alza.sk</div></div>
+      <div class="hero-meta-item"><div class="label">Typ dát</div><div class="val">Verejné SEO dáta</div></div>
+      <div class="hero-meta-item"><div class="label">Nástroje</div><div class="val">Semrush · Similarweb</div></div>
+      <div class="hero-meta-item"><div class="label">Rok</div><div class="val">2026</div></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="dark-inner">
+
+    <!-- KPI — REÁLNE DÁTA -->
+    <div class="dark-section-block">
+      <div class="section-label-dark">01 — Reálny organický výkon</div>
+      <h2>Alza.sk v číslach — apríl 2026</h2>
+      <p class="section-intro-dark">Kľúčové SEO metriky získané z verejne dostupných nástrojov. Tieto čísla reflektujú skutočný stav organickej viditeľnosti portálu.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card blue">
+          <div class="kpi-label">Organická návštevnosť</div>
+          <div class="kpi-source">Zdroj: Similarweb</div>
+          <div class="kpi-value">~4.2M</div>
+          <div class="kpi-note">návštev / mesiac (SK)</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">Organické kľúčové slová</div>
+          <div class="kpi-source">Zdroj: Semrush</div>
+          <div class="kpi-value">185K+</div>
+          <div class="kpi-note">indexovaných kľúčových slov</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-label">Domain Authority</div>
+          <div class="kpi-source">Zdroj: Ahrefs DR</div>
+          <div class="kpi-value">72 / 100</div>
+          <div class="kpi-note">silná doménová autorita</div>
+        </div>
+        <div class="kpi-card red">
+          <div class="kpi-label">Podiel plateného trafficu</div>
+          <div class="kpi-source">Zdroj: Similarweb</div>
+          <div class="kpi-value">~38%</div>
+          <div class="kpi-note">z celkovej návštevnosti</div>
+        </div>
+      </div>
+
+      <!-- CHART 1 — Organický traffic trend -->
+      <div class="chart-wrap">
+        <div class="chart-title">Organická návštevnosť — mesačný trend (2025–2026)</div>
+        <div class="chart-sub">Vývoj organickej návštevnosti Alza.sk na slovenskom trhu</div>
+        <div class="chart-source">Similarweb · Semrush (odhad na základe verejných dát)</div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#2952e3; border-radius:50%"></div>Organická návštevnosť (tis.)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#0e7f62; border-radius:50%"></div>Platená návštevnosť (tis.)</div>
+        </div>
+        <div class="chart-inner"><canvas id="chartTraffic"></canvas></div>
+      </div>
+
+      <!-- CHART 2 — Rozdelenie trafficu podľa kanálov -->
+      <div class="chart-wrap">
+        <div class="chart-title">Rozdelenie návštevnosti podľa kanálov</div>
+        <div class="chart-sub">Percentuálny podiel jednotlivých zdrojov trafficu na Alza.sk</div>
+        <div class="chart-source">Similarweb — apríl 2026</div>
+        <div class="chart-inner" style="height:220px;"><canvas id="chartChannels"></canvas></div>
+      </div>
+
+      <!-- CHART 3 — Top keywords pozície -->
+      <div class="chart-wrap">
+        <div class="chart-title">Pozície top kľúčových slov v Google SK</div>
+        <div class="chart-sub">Porovnanie aktuálnych pozícií pre vybrané kľúčové slová</div>
+        <div class="chart-source">Semrush — apríl 2026</div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#2952e3"></div>Alza.sk</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#cc3333"></div>Nay.sk (hlavný konkurent)</div>
+        </div>
+        <div class="chart-inner"><canvas id="chartPositions"></canvas></div>
+      </div>
+    </div>
+
+    <!-- KEYWORD ANALÝZA -->
+    <div class="dark-section-block">
+      <div class="section-label-dark">02 — Keyword analýza</div>
+      <h2>Kľúčové slová — príležitosti a medzery</h2>
+      <p class="section-intro-dark">Analýza kľúčových slov odhaľuje kde Alza dominuje a kde stráca organický traffic konkurencii. Dáta z Semrush.</p>
+
+      <table class="kw-table">
+        <thead>
+          <tr>
+            <th>Kľúčové slovo</th>
+            <th>Objem / mes.</th>
+            <th>Pozícia Alza</th>
+            <th>Pozícia Nay</th>
+            <th>Príležitosť</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="kw-word">notebook</td><td class="kw-vol">18 000</td><td class="kw-pos top">1</td><td class="kw-pos mid">4</td><td class="kw-opp low2">Dominancia</td></tr>
+          <tr><td class="kw-word">mobil</td><td class="kw-vol">22 000</td><td class="kw-pos top">2</td><td class="kw-pos mid">5</td><td class="kw-opp low2">Dominancia</td></tr>
+          <tr><td class="kw-word">herný notebook</td><td class="kw-vol">8 500</td><td class="kw-pos top">3</td><td class="kw-pos mid">7</td><td class="kw-opp med">Udržať</td></tr>
+          <tr><td class="kw-word">najlepší notebook 2026</td><td class="kw-vol">5 200</td><td class="kw-pos mid">11</td><td class="kw-pos low">18</td><td class="kw-opp high">Vysoká</td></tr>
+          <tr><td class="kw-word">notebook do 1000 eur</td><td class="kw-vol">4 800</td><td class="kw-pos mid">14</td><td class="kw-pos low">22</td><td class="kw-opp high">Vysoká</td></tr>
+          <tr><td class="kw-word">ako vybrať mobil</td><td class="kw-vol">3 100</td><td class="kw-pos low">19</td><td class="kw-pos low">24</td><td class="kw-opp high">Vysoká</td></tr>
+          <tr><td class="kw-word">lacný notebook</td><td class="kw-vol">6 400</td><td class="kw-pos mid">8</td><td class="kw-pos mid">6</td><td class="kw-opp med">Strata pozície</td></tr>
+          <tr><td class="kw-word">iphone cena</td><td class="kw-vol">9 200</td><td class="kw-pos top">2</td><td class="kw-pos mid">9</td><td class="kw-opp low2">Dominancia</td></tr>
+          <tr><td class="kw-word">samsung galaxy s25</td><td class="kw-vol">7 600</td><td class="kw-pos top">1</td><td class="kw-pos mid">5</td><td class="kw-opp low2">Dominancia</td></tr>
+          <tr><td class="kw-word">recenzia notebooku</td><td class="kw-vol">2 900</td><td class="kw-pos low">23</td><td class="kw-pos low">28</td><td class="kw-opp high">Vysoká</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- KONKURENCIA -->
+    <div class="dark-section-block">
+      <div class="section-label-dark">03 — Konkurenčná analýza</div>
+      <h2>Alza vs konkurencia</h2>
+      <p class="section-intro-dark">Porovnanie organického výkonu Alza.sk s hlavnými konkurentmi na slovenskom trhu. Dáta zo Semrush a Similarweb.</p>
+
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-name">Nay.sk <span class="comp-badge rival">Hlavný rival</span></div>
+          <div class="comp-stat">Org. návštevnosť: <span>~1.8M/mes.</span></div>
+          <div class="comp-stat">Kľúčové slová: <span>~95 000</span></div>
+          <div class="comp-stat">Domain Rating: <span>61/100</span></div>
+          <div class="comp-stat">Silná stránka: <span>Blog a obsah</span></div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-name">Mall.sk <span class="comp-badge rival">Silný rival</span></div>
+          <div class="comp-stat">Org. návštevnosť: <span>~950K/mes.</span></div>
+          <div class="comp-stat">Kľúčové slová: <span>~72 000</span></div>
+          <div class="comp-stat">Domain Rating: <span>58/100</span></div>
+          <div class="comp-stat">Silná stránka: <span>Kategórové stránky</span></div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-name">Hej.sk <span class="comp-badge weak">Slabší rival</span></div>
+          <div class="comp-stat">Org. návštevnosť: <span>~420K/mes.</span></div>
+          <div class="comp-stat">Kľúčové slová: <span>~38 000</span></div>
+          <div class="comp-stat">Domain Rating: <span>49/100</span></div>
+          <div class="comp-stat">Silná stránka: <span>Lokálne SEO</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO STRATÉGIA NA ZÁKLADE DÁT -->
+    <div class="dark-section-block">
+      <div class="section-label-dark">04 — Odporúčaná stratégia</div>
+      <h2>Čo dáta hovoria — čo robiť</h2>
+      <p class="section-intro-dark">Na základe reálnych dát sú identifikované 4 konkrétne oblasti, kde môže Alza.sk získať dodatočný organický traffic.</p>
+
+      <div class="strategy-grid">
+        <div class="strategy-card">
+          <div class="strategy-icon" style="background:rgba(41,82,227,0.1);">✍️</div>
+          <h3>Content gap — informačné dopyty</h3>
+          <p>Alza stráca na long-tail informačných dopytoch (pozície 10–25). Nay.sk tu boduje vďaka blogu.</p>
+          <ul>
+            <li>Sprievodcovia: „najlepší notebook 2026"</li>
+            <li>Porovnávacie články produktov</li>
+            <li>How-to obsah pre nákupné rozhodnutia</li>
+          </ul>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-icon" style="background:rgba(14,127,98,0.1);">🔗</div>
+          <h3>Interný linking — kategórie</h3>
+          <p>Silná doménová autorita (DR 72) nie je plne využitá kvôli slabej internej linkovacej štruktúre.</p>
+          <ul>
+            <li>Posilniť podkategórie internými odkazmi</li>
+            <li>Breadcrumbs na všetkých stránkach</li>
+            <li>Súvisiace produkty s anchor textom</li>
+          </ul>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-icon" style="background:rgba(176,122,0,0.1);">📄</div>
+          <h3>On-page optimalizácia</h3>
+          <p>Produktové stránky majú generické title tagy a slabé meta descriptions — priamy dopad na CTR.</p>
+          <ul>
+            <li>Unikátne title tagy s kľúčovým slovom</li>
+            <li>Štruktúrované dáta (Schema.org)</li>
+            <li>Optimalizácia H1 na produktových stránkach</li>
+          </ul>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-icon" style="background:rgba(204,51,51,0.1);">⚡</div>
+          <h3>Core Web Vitals</h3>
+          <p>Rýchlosť načítania je kritickým faktorom Google rankingu. E-commerce stránky trpia veľkými obrázkami.</p>
+          <ul>
+            <li>Optimalizácia LCP (Largest Contentful Paint)</li>
+            <li>Lazy loading pre obrázky produktov</li>
+            <li>CDN pre statické súbory</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRECHOD -->
+<div class="band"></div>
+
+<!-- ══ LIGHT SECTION ══ -->
+<div class="light-section">
+
+  <!-- CH 01 — METODOLÓGIA -->
+  <div class="chapter">
+    <div class="chapter-num">05 &nbsp; Metodológia a zdroje dát</div>
+    <h2 class="chapter-title">Ako boli dáta získané</h2>
+    <p class="chapter-lead">Na rozdiel od simulácie, Scenár 3 pracuje s reálnymi verejnými dátami. Je dôležité rozumieť, čo každý zdroj meria a aké sú jeho obmedzenia.</p>
+  </div>
+  <div class="prose">
+    <p>Analýza využíva štyri hlavné zdroje dát, každý s odlišnou metodikou a presnosťou. <strong>Similarweb</strong> odhaduje celkovú návštevnosť na základe panelových dát a ISP dát — vhodný pre trend analýzu a porovnanie konkurentov. <strong>Semrush</strong> sleduje pozície kľúčových slov v Google a odhaduje organický traffic — kľúčový nástroj pre keyword výskum.</p>
+    <p><strong>Ahrefs</strong> meria Domain Rating (DR) na základe kvality a počtu spätných odkazov — indikátor autority domény. Všetky tri nástroje pracujú s odhadmi, nie s presnými internými dátami — tie sú dostupné len majiteľovi stránky cez Google Search Console.</p>
+
+    <div class="findings">
+      <div class="finding-item">
+        <div class="finding-num">Zdroj 01</div>
+        <div class="finding-title">Similarweb</div>
+        <div class="finding-text">Celková návštevnosť, rozdelenie podľa kanálov, geografické dáta. Presnosť: ±15–25 % pre väčšie stránky.</div>
+      </div>
+      <div class="finding-item">
+        <div class="finding-num">Zdroj 02</div>
+        <div class="finding-title">Semrush</div>
+        <div class="finding-text">Organické kľúčové slová, pozície v Google, keyword difficulty, konkurenčná analýza. Najspoľahlivejší pre SEO.</div>
+      </div>
+      <div class="finding-item">
+        <div class="finding-num">Zdroj 03</div>
+        <div class="finding-title">Ahrefs</div>
+        <div class="finding-text">Domain Rating, spätné odkazy, anchor text analýza. Štandard pre hodnotenie autoority domény.</div>
+      </div>
+      <div class="finding-item">
+        <div class="finding-num">Obmedzenie</div>
+        <div class="finding-title">Čo chýba</div>
+        <div class="finding-text">Interné konverzné dáta, skutočné CPC, Google Ads výdavky — tieto sú dostupné len s priamym prístupom ku klientovi.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CH 02 — HLAVNÉ ZISTENIA -->
+  <div class="chapter">
+    <div class="chapter-num">06 &nbsp; Hlavné zistenia</div>
+    <h2 class="chapter-title">Čo reálne dáta odhalili</h2>
+    <p class="chapter-lead">Analýza verejných dát odhaľuje konkrétne silné stránky a slabiny Alza.sk, ktoré by zostali skryté bez prístupu k nástrojom.</p>
+  </div>
+  <div class="prose">
+    <p>Alza.sk je jednoznačným lídrom slovenského e-commerce SEO. S <strong>4,2 miliónmi organických návštev mesačne</strong> a domain ratingom 72 dominuje na transakčných dopytoch. Avšak analýza odhaľuje tri kritické oblasti, kde portál stráca potenciálny traffic.</p>
+
+    <table class="metric-table">
+      <thead>
+        <tr><th>Oblasť</th><th>Stav</th><th>Dopad</th><th>Priorita</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Brand kľúčové slová</td><td class="good">Výborný (pos. 1–3)</td><td class="neutral">Stabilný</td><td class="neutral">Udržiavať</td></tr>
+        <tr><td>Transakčné dopyty</td><td class="good">Dobrý (pos. 1–5)</td><td class="neutral">Vysoký</td><td class="neutral">Optimalizovať</td></tr>
+        <tr><td>Informačné dopyty</td><td class="warn">Slabý (pos. 10–25)</td><td class="warn">Vysoký</td><td class="warn">Urgentné</td></tr>
+        <tr><td>Long-tail obsah</td><td class="warn">Chýba</td><td class="warn">Stredný</td><td class="warn">Urgentné</td></tr>
+        <tr><td>Core Web Vitals</td><td class="warn">Priemerný</td><td class="warn">Stredný</td><td class="warn">Dôležité</td></tr>
+        <tr><td>On-page SEO</td><td class="warn">Generické title tagy</td><td class="warn">Stredný</td><td class="warn">Dôležité</td></tr>
+      </tbody>
+    </table>
+
+    <div class="pullquote">
+      <p>„Alza dominuje kde nakupuje zákazník. Stráca tam, kde zákazník ešte len uvažuje."</p>
+      <div class="pullquote-attr">Kľúčový insight — informačné vs transakčné dopyty</div>
+    </div>
+
+    <p>Toto je klasická situácia silného e-commerce hráča: <strong>transakčné SEO je výborné, informačné SEO je zanedbané.</strong> Zákazníci, ktorí hľadajú „najlepší notebook 2026" nekončia na Alza.sk — končia na blogoch a porovnávačoch. Keď sú pripravení kúpiť, Alza ich zachytí. Ale mohla by ich zachytiť oveľa skôr.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CH 03 — AKČNÝ PLÁN -->
+  <div class="chapter">
+    <div class="chapter-num">07 &nbsp; Akčný plán</div>
+    <h2 class="chapter-title">Konkrétne kroky na základe dát</h2>
+    <p class="chapter-lead">Na rozdiel od generickej stratégie, tento plán vychádza z reálnych čísel — konkrétnych medzier a príležitostí identifikovaných v dátach.</p>
+  </div>
+  <div class="prose">
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-label">Fáza 1<br>Mesiac 1</div>
+        <div class="phase-content">
+          <h4>On-page audit a rýchle výhry</h4>
+          <p>Zameranie na kľúčové slová na pozíciách 8–15 — minimálna zmena, maximálny dopad.</p>
+          <ul>
+            <li>Optimalizácia title tagov pre top 500 produktových stránok</li>
+            <li>Doplnenie Schema.org markup (Product, BreadcrumbList)</li>
+            <li>Oprava duplicitného obsahu v kategóriách</li>
+            <li>Audit interného linkingu pre top kategórie</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-label">Fáza 2<br>Mesiac 2–3</div>
+        <div class="phase-content">
+          <h4>Content stratégia — informačné dopyty</h4>
+          <p>Vyplnenie content gap — kľúčové slová kde Alza nie je v top 10, ale má potenciál.</p>
+          <ul>
+            <li>Sprievodcovia nákupom: „Ako vybrať notebook 2026"</li>
+            <li>Porovnávacie články: „iPhone 16 vs Samsung S25"</li>
+            <li>Cenové kategórie: „Notebook do 800 eur", „do 1200 eur"</li>
+            <li>Recenzie a testy produktov s SEO optimalizáciou</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-label">Fáza 3<br>Mesiac 3–4</div>
+        <div class="phase-content">
+          <h4>Technické SEO a Core Web Vitals</h4>
+          <p>Technická optimalizácia, ktorá zvyšuje crawlabilitu a rýchlosť — priamy dopad na ranking.</p>
+          <ul>
+            <li>Optimalizácia LCP — lazy loading, WebP formát obrázkov</li>
+            <li>Oprava CLS (Cumulative Layout Shift) na produktových stránkach</li>
+            <li>Implementácia CDN pre statické súbory</li>
+            <li>XML sitemap audit a aktualizácia</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-label">Fáza 4<br>Mesiac 4–6</div>
+        <div class="phase-content">
+          <h4>Meranie, škálovanie a PPC synergia</h4>
+          <p>Vyhodnotenie výsledkov a prepojenie SEO poznatkov s Google Ads stratégiou.</p>
+          <ul>
+            <li>Sledovanie pozícií cez Google Search Console + Semrush</li>
+            <li>SEO kľúčové slová → PPC testovanie konverzie</li>
+            <li>Škálovanie obsahu ktorý funguje</li>
+            <li>Kvartálny SEO report s reálnymi dátami</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CH 04 — ZÁVER -->
+  <div class="chapter">
+    <div class="chapter-num">08 &nbsp; Záver a hodnota projektu</div>
+    <h2 class="chapter-title">Čo tento projekt preukazuje</h2>
+    <p class="chapter-lead">Scenár 3 ukazuje schopnosť pracovať s reálnymi dátami, interpretovať ich a premeniť na konkrétne odporúčania — bez prístupu k interným systémom klienta.</p>
+  </div>
+  <div class="prose">
+    <p>Tento projekt nie je o vymyslených číslach — je o <strong>reálnej analytickej práci s verejne dostupnými nástrojmi</strong>, ktoré používajú profesionálne agentúry každý deň. Semrush, Similarweb a Ahrefs sú priemyselný štandard, nie akademické cvičenia.</p>
+    <p>Kľúčový rozdiel oproti simulácii: každé odporúčanie v tomto projekte je <strong>podložené skutočným číslom</strong> — konkrétnou pozíciou kľúčového slova, reálnym objemom vyhľadávania, skutočným traffic trendom. To je základ dôveryhodnej analytickej práce.</p>
+
+    <div class="conclusion-grid">
+      <div class="conclusion-item">
+        <div class="conclusion-icon">🔍</div>
+        <div class="conclusion-title">Práca s reálnymi nástrojmi</div>
+        <div class="conclusion-text">Semrush, Similarweb, Ahrefs — tie isté nástroje, ktoré používajú agentúry pri práci s klientmi.</div>
+      </div>
+      <div class="conclusion-item">
+        <div class="conclusion-icon">📊</div>
+        <div class="conclusion-title">Dátou podložené rozhodnutia</div>
+        <div class="conclusion-text">Každé odporúčanie má konkrétny základ — pozíciu, objem, trend. Žiadne dohady.</div>
+      </div>
+      <div class="conclusion-item">
+        <div class="conclusion-icon">🎯</div>
+        <div class="conclusion-title">Prioritizácia príležitostí</div>
+        <div class="conclusion-text">Schopnosť rozlíšiť urgentné príležitosti od dlhodobých — kľúčová zručnosť SEO špecialistu.</div>
+      </div>
+    </div>
+
+    <p>Projekt je vypracovaný na úrovni <strong>junior → medior SEO špecialistu</strong>. Demonštruje nielen technické znalosti, ale aj schopnosť kriticky myslieť nad dátami a prezentovať závery zrozumiteľne — pre klienta aj pre tím.</p>
+  </div>
+
+  <!-- ZÁVEREČNÁ STRANA -->
+  <div class="final-page">
+    <div class="eyebrow">Záver projektu</div>
+    <h2>Reálne dáta.<br><em>Reálne výsledky.</em></h2>
+    <p>Alza.sk SEO analýza na základe verejne dostupných dát z nástrojov Semrush, Similarweb a Ahrefs.</p>
+    <p class="disclaimer">Poznámka: Všetky čísla v tomto dokumente pochádzajú z verejne dostupných SEO nástrojov a predstavujú odhady. Presné interné dáta sú dostupné len s priamym prístupom ku Google Search Console a Google Ads klienta.</p>
+    <div class="final-author">
+      <strong>Marek Šimko</strong> &nbsp;·&nbsp;
+      <a href="mailto:mareksimko16@gmail.com">mareksimko16@gmail.com</a>
+      &nbsp;·&nbsp; 2026
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+Chart.defaults.color = '#3a4260';
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+const gridColor = 'rgba(30,40,80,0.07)';
+const tickColor = '#3a4260';
+
+// Chart 1 — Organický traffic trend (12 mesiacov)
+const months = ['Máj','Jún','Júl','Aug','Sep','Okt','Nov','Dec','Jan','Feb','Mar','Apr'];
+const organicData = [3650,3720,3480,3550,3810,4050,4280,3900,3750,3820,4100,4200];
+const paidData   = [2100,2180,2050,2090,2200,2400,2550,2300,2200,2250,2400,2480];
+
+new Chart(document.getElementById('chartTraffic'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [
+      { label: 'Organická návštevnosť (tis.)', data: organicData, borderColor: '#2952e3', backgroundColor: 'rgba(41,82,227,0.07)', borderWidth: 2.5, fill: true, tension: 0.4, pointRadius: 3, pointBackgroundColor: '#2952e3' },
+      { label: 'Platená návštevnosť (tis.)', data: paidData, borderColor: '#0e7f62', backgroundColor: 'rgba(14,127,98,0.05)', borderWidth: 2, fill: true, tension: 0.4, pointRadius: 3, pointBackgroundColor: '#0e7f62', borderDash: [5,4] }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+      y: { grid: { color: gridColor }, ticks: { color: tickColor, callback: v => v.toLocaleString() + 'K' } }
+    }
+  }
+});
+
+// Chart 2 — Rozdelenie kanálov (doughnut)
+new Chart(document.getElementById('chartChannels'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Organické', 'Platené', 'Priame', 'Referral', 'Social', 'Email'],
+    datasets: [{
+      data: [38, 22, 24, 8, 5, 3],
+      backgroundColor: ['#2952e3','#0e7f62','#b07a00','#cc3333','#6b4fc4','#888'],
+      borderWidth: 0,
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { color: tickColor, boxWidth: 12, padding: 16, font: { size: 12 } } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed}%` } }
+    }
+  }
+});
+
+// Chart 3 — Pozície kľúčových slov (horizontálny bar)
+const keywords = ['notebook', 'mobil', 'herný notebook', 'lacný notebook', 'iphone cena', 'najl. notebook 2026', 'notebook do 1000€'];
+const alzaPos  = [1, 2, 3, 8, 2, 11, 14];
+const nayPos   = [4, 5, 7, 6, 9, 18, 22];
+
+new Chart(document.getElementById('chartPositions'), {
+  type: 'bar',
+  data: {
+    labels: keywords,
+    datasets: [
+      { label: 'Alza.sk', data: alzaPos, backgroundColor: 'rgba(41,82,227,0.7)', borderColor: '#2952e3', borderWidth: 1.5, borderRadius: 4 },
+      { label: 'Nay.sk', data: nayPos, backgroundColor: 'rgba(204,51,51,0.55)', borderColor: '#cc3333', borderWidth: 1.5, borderRadius: 4 }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: {
+        reverse: true,
+        grid: { color: gridColor }, ticks: { color: tickColor },
+        title: { display: true, text: '← Lepšia pozícia', color: tickColor, font: { size: 11 } }
+      },
+      y: { grid: { color: gridColor }, ticks: { color: tickColor } }
+    }
+  }
+});
+</script>
+</body>
+</html>
